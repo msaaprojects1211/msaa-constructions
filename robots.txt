@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://msaaprojects1211.github.io/msaa-constructions/sitemap.xml
