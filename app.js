@@ -85,6 +85,52 @@ const PORTFOLIO_ITEMS = [
       "Evening view of the completed temple complex showcasing decorative architectural illumination, elevated sanctum halls, dual staircases, and stainless steel safety railings."
   },
   {
+    id: "render-arch-duplex-dusk",
+    title: "Curved Arch Duplex 3D Elevation — Dusk View",
+    category: "2D/3D Plans",
+    location: "3D Visualization",
+    area: "Specs on request",
+    image: "assets/render-arch-duplex-dusk.jpg",
+    imagePosition: "center 40%",
+    serviceTag: "Interior & Exterior 3D Design",
+    description:
+      "Custom dusk 3D architectural exterior render featuring a full-height arched glass stairwell, rounded cantilevered balconies, recessed warm soffit LED lighting, and landscaped planter entry."
+  },
+  {
+    id: "render-arch-duplex-day",
+    title: "Curved Arch Duplex 3D Elevation — Daylight View",
+    category: "2D/3D Plans",
+    location: "3D Visualization",
+    area: "Specs on request",
+    image: "assets/render-arch-duplex-day.jpg",
+    imagePosition: "center 40%",
+    serviceTag: "Interior & Exterior 3D Design",
+    description:
+      "Golden-hour daylight exterior visualization highlighting smooth curved stucco geometry, dual stepped entry ramps, dark frame trims, rooftop planters, and warm interior glazing."
+  },
+  {
+    id: "render-reception-lounge",
+    title: "Commercial Reception & Media Lounge 3D Design",
+    category: "Interiors",
+    location: "3D Interior Design",
+    area: "Specs on request",
+    image: "assets/render-reception-lounge.jpg",
+    serviceTag: "Interior & Exterior 3D Design",
+    description:
+      "Multi-angle 3D interior visualization featuring vertical walnut slat paneling, sculpted reception counter, dual wall-mounted display units, ceiling timber louvers, track spotlights, and modern ring chandelier."
+  },
+  {
+    id: "render-expo-booth",
+    title: "Exhibition Kiosk & Brand Stall 3D Visualization",
+    category: "Interiors",
+    location: "3D Commercial Design",
+    area: "Specs on request",
+    image: "assets/render-expo-booth.jpg",
+    serviceTag: "Interior & Exterior 3D Design",
+    description:
+      "Multi-view 3D commercial stall and activation booth design featuring bold high-contrast graphics, custom sampling counter, tabletop display standees, and modern bar seating layout."
+  },
+  {
     id: "3d-duplex-elevation",
     title: "Modern Duplex Exterior 3D Visualization",
     category: "2D/3D Plans",
