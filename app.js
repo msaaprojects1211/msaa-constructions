@@ -15,26 +15,74 @@ const SITE_CONFIG = {
 /* Portfolio Gallery Items — Add new objects to expand the gallery */
 const PORTFOLIO_ITEMS = [
   {
-    id: "modern-villa-deoghar",
-    title: "Contemporary 3-Story Family Villa",
+    id: "real-residential-commercial-g2",
+    title: "Residential-cum-Commercial Building (G+2)",
     category: "Completed Buildings",
-    location: "Deoghar, Jharkhand",
-    area: "3,400 sq. ft.",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=82",
+    location: "Jharkhand",
+    area: "Specs on request",
+    image: "assets/project-real-3.jpg",
     serviceTag: "Residential & Commercial Building Construction",
     description:
-      "Turnkey G+2 residence featuring warm teak wood louvers, cantilevered glass balconies, earthquake-resistant RCC frame, and landscaped driveway — delivered under our 10-Year Maintenance Guarantee."
+      "Multi-story residential and ground-floor retail complex featuring curved balconies with stainless steel railings, shuttered commercial frontage, boundary wall, and decorative gatework."
   },
   {
-    id: "commercial-complex-jasidih",
-    title: "Commercial Office & Retail Plaza",
+    id: "real-g2-classical-residence",
+    title: "G+2 Classical Residence & Balcony Frame",
     category: "Completed Buildings",
-    location: "Jasidih, Deoghar",
-    area: "8,200 sq. ft.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=82",
+    location: "Jharkhand",
+    area: "Specs on request",
+    image: "assets/project-real-1.jpg",
+    imagePosition: "center 30%",
     serviceTag: "Residential & Commercial Building Construction",
     description:
-      "Four-story commercial hub engineered with deep navy architectural aluminum fins, reflective glass glazing, concealed electrical/plumbing infrastructure, and ample pedestrian frontage."
+      "Three-story RCC residential building showcasing curved projecting balconies, ornate classical pediments, sloped veranda roof canopy, and rooftop pergola framing."
+  },
+  {
+    id: "real-tiled-multistory-home",
+    title: "Multi-Story Home with Designer Tile Facade",
+    category: "Completed Buildings",
+    location: "Jharkhand",
+    area: "Specs on request",
+    image: "assets/project-real-2.jpg",
+    imagePosition: "center 28%",
+    serviceTag: "Residential & Commercial Building Construction",
+    description:
+      "Completed multi-story family home featuring vertical patterned exterior cladding tiles, stainless steel balcony railings, sloped terracotta-accented roof trims, and exterior wall painting."
+  },
+  {
+    id: "real-independent-compound-residence",
+    title: "Independent Residence & Compound Wall",
+    category: "Completed Buildings",
+    location: "Jharkhand",
+    area: "Specs on request",
+    image: "assets/project-real-6.jpg",
+    serviceTag: "Residential & Commercial Building Construction",
+    description:
+      "Spacious independent home featuring curved boundary wall architecture, tiled rooftop trims, spacious upper terrace balcony, decorative steel entrance gate, and covered garage access."
+  },
+  {
+    id: "real-temple-day-view",
+    title: "Traditional Temple (Mandir) — Day View",
+    category: "Completed Buildings",
+    location: "Jharkhand",
+    area: "Specs on request",
+    image: "assets/project-real-4.jpg",
+    imagePosition: "center 20%",
+    serviceTag: "Residential & Commercial Building Construction",
+    description:
+      "Two-level traditional temple structure featuring ornate red-and-gold parapet frieze work, carved shikhara domes, elevated steel-railed congregation veranda, and dual side staircases."
+  },
+  {
+    id: "real-temple-evening-view",
+    title: "Traditional Temple (Mandir) — Evening Lighting",
+    category: "Completed Buildings",
+    location: "Jharkhand",
+    area: "Specs on request",
+    image: "assets/project-real-5.jpg",
+    imagePosition: "center 24%",
+    serviceTag: "Complete Electrical Work",
+    description:
+      "Evening view of the completed temple complex showcasing decorative architectural illumination, elevated sanctum halls, dual staircases, and stainless steel safety railings."
   },
   {
     id: "3d-duplex-elevation",
@@ -220,7 +268,7 @@ function initPortfolio() {
         (item) => `
       <article class="project-card" tabindex="0" role="button" aria-label="View details for ${item.title}" data-id="${item.id}">
         <div class="project-media">
-          <img src="${item.image}" alt="${item.title} - ${item.location}" loading="lazy" />
+          <img src="${item.image}" alt="${item.title} - ${item.location}" loading="lazy" style="object-position: ${item.imagePosition || "center"}" />
           <span class="project-badge">${item.category}</span>
           <span class="project-zoom-hint" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
