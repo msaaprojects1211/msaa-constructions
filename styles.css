@@ -757,6 +757,44 @@ h4 {
   gap: 10px;
 }
 
+.service-card-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--white);
+}
+
+.service-card-featured .service-icon {
+  background: var(--gold-500);
+  color: var(--navy-950);
+  margin-bottom: 0;
+}
+
+.service-card-featured h3 {
+  color: var(--white);
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.service-card-featured p {
+  color: rgba(241, 245, 249, 0.88);
+  margin-bottom: 0;
+}
+
+.service-card-featured .service-link {
+  color: var(--gold-300);
+  align-self: center;
+  white-space: nowrap;
+}
+
+.service-card-featured .service-link:hover {
+  color: var(--white);
+}
+
 /* ========== 3. Portfolio Gallery ========== */
 .portfolio-top {
   display: flex;
@@ -1895,6 +1933,26 @@ h4 {
 @media (max-width: 1080px) {
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-card-featured {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .service-card-featured .service-icon {
+    margin-bottom: 20px;
+  }
+
+  .service-card-featured p {
+    margin-bottom: 20px;
+  }
+
+  .service-card-featured .service-link {
+    align-self: flex-start;
   }
 
   .warranty-banner {

@@ -126,7 +126,7 @@ const PORTFOLIO_ITEMS = [
     location: "3D Commercial Design",
     area: "Specs on request",
     image: "assets/render-expo-booth.jpg",
-    serviceTag: "Interior & Exterior 3D Design",
+    serviceTag: "Exhibition Stall / Booth 3D Designing",
     description:
       "Multi-view 3D commercial stall and activation booth design featuring bold high-contrast graphics, custom sampling counter, tabletop display standees, and modern bar seating layout."
   },
