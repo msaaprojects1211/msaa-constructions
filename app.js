@@ -89,6 +89,18 @@ const PORTFOLIO_ITEMS = [
       "Evening view of the completed temple complex showcasing decorative architectural illumination, elevated sanctum halls, dual staircases, and stainless steel safety railings."
   },
   {
+    id: "render-navy-villa-collage",
+    title: "Contemporary Navy Villa 3D Elevation (Multi-Angle)",
+    category: "2D/3D Plans",
+    location: "3D Visualization",
+    area: "Specs on request",
+    image: "assets/render-navy-villa-collage.jpg",
+    imagePosition: "center",
+    serviceTag: "Interior & Exterior 3D Design",
+    description:
+      "Multi-angle 3D architectural visualization of a contemporary G+2 villa featuring deep navy facade paneling, CNC laser-cut jali screen, warm backlit vertical louvers, frameless glass terrace railings, covered car porch, and sloped tiled roof."
+  },
+  {
     id: "render-arch-duplex-dusk",
     title: "Curved Arch Duplex 3D Elevation — Dusk View",
     category: "2D/3D Plans",
