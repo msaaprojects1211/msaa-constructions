@@ -296,11 +296,11 @@ h4 {
   padding: 3px;
   overflow: visible;
   z-index: 0;
-  animation: logoAuraPulse 3.6s ease-in-out infinite;
-  transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease);
+  animation: logoAuraPulse 6.5s ease-in-out infinite;
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 
-/* Rotating luminous teal ring around the logo */
+/* Smooth slow-gliding teal ring around the logo */
 .brand-mark-logo::before {
   content: "";
   position: absolute;
@@ -308,18 +308,20 @@ h4 {
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    transparent 0deg,
-    #2dd4bf 70deg,
-    #0d9488 140deg,
-    transparent 210deg,
-    #5eead4 300deg,
-    transparent 360deg
+    rgba(20, 184, 166, 0.14) 0deg,
+    rgba(45, 212, 191, 0.85) 80deg,
+    rgba(13, 148, 136, 0.5) 160deg,
+    rgba(20, 184, 166, 0.12) 240deg,
+    rgba(94, 234, 212, 0.72) 320deg,
+    rgba(20, 184, 166, 0.14) 360deg
   );
+  opacity: 0.82;
   z-index: -1;
-  animation: logoOrbit 6s linear infinite;
+  animation: logoOrbit 14s linear infinite;
+  transition: opacity 0.4s var(--ease);
 }
 
-/* Diagonal glossy shimmer sweep across emblem */
+/* Subtle, unhurried glossy shimmer sweep across emblem */
 .brand-mark-logo::after {
   content: "";
   position: absolute;
@@ -329,13 +331,13 @@ h4 {
   z-index: 2;
   background: linear-gradient(
     115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.55) 48%,
-    rgba(45, 212, 191, 0.3) 56%,
-    transparent 75%
+    transparent 24%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(45, 212, 191, 0.18) 55%,
+    transparent 74%
   );
   background-size: 240% 240%;
-  animation: logoShimmer 4.8s ease-in-out infinite;
+  animation: logoShimmer 9s ease-in-out infinite;
 }
 
 .brand-mark-logo img {
@@ -355,24 +357,25 @@ h4 {
 
 .brand-mark-logo.footer-logo::before {
   inset: -5px;
-  animation-duration: 8s;
+  animation-duration: 18s;
 }
 
 .brand:hover .brand-mark-logo {
-  transform: scale(1.09) rotate(-2deg);
+  transform: scale(1.05);
 }
 
 .brand:hover .brand-mark-logo::before {
-  animation-duration: 2.2s;
+  opacity: 1;
+  animation-duration: 6s;
 }
 
 .brand-name .accent {
-  background: linear-gradient(90deg, #14b8a6 0%, #5eead4 45%, #2dd4bf 55%, #14b8a6 100%);
+  background: linear-gradient(90deg, #14b8a6 0%, #5eead4 48%, #14b8a6 96%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: brandTextShimmer 4.5s linear infinite;
+  animation: brandTextShimmer 10s ease-in-out infinite;
 }
 
 @keyframes logoOrbit {
@@ -387,16 +390,16 @@ h4 {
 @keyframes logoAuraPulse {
   0%,
   100% {
-    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.35), 0 4px 16px rgba(20, 184, 166, 0.32);
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25), 0 4px 14px rgba(20, 184, 166, 0.22);
   }
   50% {
-    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2), 0 6px 24px rgba(45, 212, 191, 0.62);
+    box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.22), 0 6px 20px rgba(45, 212, 191, 0.42);
   }
 }
 
 @keyframes logoShimmer {
   0%,
-  55% {
+  65% {
     background-position: 180% 0;
   }
   100% {
@@ -405,11 +408,12 @@ h4 {
 }
 
 @keyframes brandTextShimmer {
-  0% {
-    background-position: 200% center;
-  }
+  0%,
   100% {
-    background-position: -20% center;
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
   }
 }
 
