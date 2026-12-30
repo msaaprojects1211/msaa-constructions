@@ -11,11 +11,11 @@
   --navy-700: #1d416f;
   --navy-100: #e6edf5;
 
-  --gold-600: #b45309;
-  --gold-500: #d97706;
-  --gold-400: #f59e0b;
-  --gold-300: #fbbf24;
-  --gold-50: #fffbeb;
+  --gold-600: #0f766e;
+  --gold-500: #0d9488;
+  --gold-400: #14b8a6;
+  --gold-300: #2dd4bf;
+  --gold-50: #f0fdfa;
 
   /* Neutrals */
   --white: #ffffff;
@@ -43,7 +43,7 @@
   --shadow-sm: 0 2px 8px rgba(11, 31, 58, 0.06);
   --shadow-md: 0 10px 30px rgba(11, 31, 58, 0.09);
   --shadow-lg: 0 24px 60px rgba(11, 31, 58, 0.16);
-  --shadow-gold: 0 10px 26px rgba(217, 119, 6, 0.28);
+  --shadow-gold: 0 10px 26px rgba(13, 148, 136, 0.3);
 
   /* Radii */
   --radius-sm: 8px;
@@ -179,14 +179,14 @@ h4 {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 100%);
+  background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 100%);
   color: var(--navy-950);
   box-shadow: var(--shadow-gold);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 100%);
-  box-shadow: 0 14px 32px rgba(217, 119, 6, 0.36);
+  background: linear-gradient(135deg, #5eead4 0%, var(--gold-300) 100%);
+  box-shadow: 0 14px 32px rgba(20, 184, 166, 0.42);
 }
 
 .btn-navy {
@@ -209,7 +209,7 @@ h4 {
 
 .btn-outline-light:hover {
   border-color: var(--gold-400);
-  background: rgba(245, 158, 11, 0.14);
+  background: rgba(20, 184, 166, 0.14);
   color: var(--white);
 }
 
@@ -262,7 +262,7 @@ h4 {
 .site-header.scrolled {
   background: rgba(11, 31, 58, 0.96);
   box-shadow: 0 8px 30px rgba(6, 19, 38, 0.25);
-  border-bottom-color: rgba(245, 158, 11, 0.22);
+  border-bottom-color: rgba(20, 184, 166, 0.22);
 }
 
 .nav-container {
@@ -290,24 +290,127 @@ h4 {
 }
 
 .brand-mark-logo {
+  position: relative;
   border-radius: 50%;
   background: var(--white);
-  padding: 2px;
-  overflow: hidden;
-  border: 2px solid var(--gold-400);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  padding: 3px;
+  overflow: visible;
+  z-index: 0;
+  animation: logoAuraPulse 3.6s ease-in-out infinite;
+  transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease);
+}
+
+/* Rotating luminous teal ring around the logo */
+.brand-mark-logo::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #2dd4bf 70deg,
+    #0d9488 140deg,
+    transparent 210deg,
+    #5eead4 300deg,
+    transparent 360deg
+  );
+  z-index: -1;
+  animation: logoOrbit 6s linear infinite;
+}
+
+/* Diagonal glossy shimmer sweep across emblem */
+.brand-mark-logo::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(45, 212, 191, 0.3) 56%,
+    transparent 75%
+  );
+  background-size: 240% 240%;
+  animation: logoShimmer 4.8s ease-in-out infinite;
 }
 
 .brand-mark-logo img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
+  background: var(--white);
 }
 
 .brand-mark-logo.footer-logo {
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
+}
+
+.brand-mark-logo.footer-logo::before {
+  inset: -5px;
+  animation-duration: 8s;
+}
+
+.brand:hover .brand-mark-logo {
+  transform: scale(1.09) rotate(-2deg);
+}
+
+.brand:hover .brand-mark-logo::before {
+  animation-duration: 2.2s;
+}
+
+.brand-name .accent {
+  background: linear-gradient(90deg, #14b8a6 0%, #5eead4 45%, #2dd4bf 55%, #14b8a6 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brandTextShimmer 4.5s linear infinite;
+}
+
+@keyframes logoOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes logoAuraPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.35), 0 4px 16px rgba(20, 184, 166, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2), 0 6px 24px rgba(45, 212, 191, 0.62);
+  }
+}
+
+@keyframes logoShimmer {
+  0%,
+  55% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+@keyframes brandTextShimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -20% center;
+  }
 }
 
 .brand-text {
@@ -361,7 +464,7 @@ h4 {
   font-weight: 700;
   padding: 10px 18px;
   border-radius: var(--radius-sm);
-  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.25);
 }
 
 .nav-links .nav-cta:hover {
@@ -411,7 +514,7 @@ h4 {
   left: 0;
   right: 0;
   background: var(--navy-900);
-  border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+  border-bottom: 1px solid rgba(20, 184, 166, 0.2);
   box-shadow: var(--shadow-lg);
 }
 
@@ -511,7 +614,7 @@ h4 {
   height: 8px;
   border-radius: 50%;
   background-color: var(--gold-400);
-  box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.22);
+  box-shadow: 0 0 0 5px rgba(20, 184, 166, 0.22);
 }
 
 .hero-title {
@@ -536,7 +639,7 @@ h4 {
   gap: 12px;
   padding: 11px 18px;
   background: rgba(11, 31, 58, 0.72);
-  border: 1.5px solid rgba(245, 158, 11, 0.65);
+  border: 1.5px solid rgba(20, 184, 166, 0.65);
   border-radius: var(--radius-full);
   color: var(--white);
   font-family: var(--font-display);
@@ -554,7 +657,7 @@ h4 {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(245, 158, 11, 0.2);
+  background: rgba(20, 184, 166, 0.2);
   color: var(--gold-400);
   flex-shrink: 0;
 }
@@ -635,15 +738,15 @@ h4 {
   text-transform: uppercase;
   color: var(--gold-600);
   background: var(--gold-50);
-  border: 1px solid rgba(217, 119, 6, 0.25);
+  border: 1px solid rgba(13, 148, 136, 0.25);
   padding: 6px 14px;
   border-radius: var(--radius-full);
   margin-bottom: 14px;
 }
 
 .label-light {
-  background: rgba(245, 158, 11, 0.14);
-  border-color: rgba(245, 158, 11, 0.38);
+  background: rgba(20, 184, 166, 0.14);
+  border-color: rgba(20, 184, 166, 0.38);
   color: var(--gold-300);
 }
 
@@ -694,7 +797,7 @@ h4 {
 .service-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(217, 119, 6, 0.4);
+  border-color: rgba(13, 148, 136, 0.4);
 }
 
 .service-card:hover::before {
@@ -764,7 +867,7 @@ h4 {
   align-items: center;
   gap: 24px;
   background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
-  border-color: rgba(245, 158, 11, 0.4);
+  border-color: rgba(20, 184, 166, 0.4);
   color: var(--white);
 }
 
@@ -871,7 +974,7 @@ h4 {
 .project-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
-  border-color: rgba(217, 119, 6, 0.45);
+  border-color: rgba(13, 148, 136, 0.45);
 }
 
 .project-media {
@@ -1032,7 +1135,7 @@ h4 {
   gap: 36px;
   padding: 42px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1.5px solid rgba(245, 158, 11, 0.38);
+  border: 1.5px solid rgba(20, 184, 166, 0.38);
   border-radius: var(--radius-lg);
   backdrop-filter: blur(8px);
 }
@@ -1330,7 +1433,7 @@ h4 {
 
 .branch-card.is-head-office {
   border-color: var(--gold-500);
-  background: linear-gradient(180deg, #fffdf7 0%, var(--white) 100%);
+  background: linear-gradient(180deg, #f0fdfa 0%, var(--white) 100%);
 }
 
 .branch-card.is-active {
@@ -1462,7 +1565,7 @@ h4 {
 }
 
 .channel-phone {
-  background: rgba(245, 158, 11, 0.18);
+  background: rgba(20, 184, 166, 0.18);
   color: var(--gold-400);
 }
 
@@ -1565,7 +1668,7 @@ h4 {
   outline: none;
   background: var(--white);
   border-color: var(--gold-500);
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
 }
 
 .form-group input.invalid,
@@ -1875,7 +1978,7 @@ h4 {
   border-radius: var(--radius-full);
   background: var(--gold-50);
   color: var(--gold-600);
-  border: 1px solid rgba(217, 119, 6, 0.28);
+  border: 1px solid rgba(13, 148, 136, 0.28);
   font-family: var(--font-display);
   font-size: 0.75rem;
   font-weight: 700;
