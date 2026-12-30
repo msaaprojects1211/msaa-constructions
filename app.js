@@ -222,6 +222,7 @@ const BRANCH_LOCATIONS = [
    DOM Initialization
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
+  initIntroSplash();
   initDynamicYear();
   initHeaderAndMobileNav();
   initLogoTouchAnimation();
@@ -231,6 +232,52 @@ document.addEventListener("DOMContentLoaded", () => {
   initQuoteForm();
   initScrollReveal();
 });
+
+/* Full-screen intro splash reusing the exact logo trace animation on open */
+function initIntroSplash() {
+  const splash = document.getElementById("introSplash");
+  const introBrand = document.getElementById("introBrand");
+  const skipBtn = document.getElementById("introSkipBtn");
+
+  if (!splash) return;
+
+  let dismissed = false;
+  const dismissSplash = () => {
+    if (dismissed) return;
+    dismissed = true;
+    splash.classList.add("is-leaving");
+    document.body.classList.remove("intro-active");
+    if (introBrand) introBrand.classList.remove("is-animating");
+    setTimeout(() => {
+      splash.remove();
+    }, 700);
+  };
+
+  // Force clean restart from 0% on paint so the full 2.2s trace sequence is always visible
+  if (introBrand) {
+    introBrand.classList.remove("is-animating");
+    requestAnimationFrame(() => {
+      void introBrand.offsetWidth;
+      introBrand.classList.add("is-animating");
+    });
+  }
+
+  // 2.2s reference trace animation + 0.9s crisp full-logo pause before revealing site
+  const autoTimer = setTimeout(dismissSplash, 3100);
+
+  if (skipBtn) {
+    skipBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearTimeout(autoTimer);
+      dismissSplash();
+    });
+  }
+
+  splash.addEventListener("click", () => {
+    clearTimeout(autoTimer);
+    dismissSplash();
+  });
+}
 
 /* Reference-inspired logo trace animation triggered ONLY on hover/touch/click */
 function initLogoTouchAnimation() {

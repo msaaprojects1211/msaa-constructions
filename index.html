@@ -117,9 +117,40 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
-<body>
+<body class="intro-active">
+  <!-- ========== Intro Splash Loader (Plays exact logo trace animation on load) ========== -->
+  <div class="intro-splash" id="introSplash" role="dialog" aria-label="MSAA Constructions loading intro">
+    <div class="intro-splash-bg" aria-hidden="true"></div>
+    <div class="intro-splash-content">
+      <div class="brand is-animating intro-brand" id="introBrand">
+        <span class="brand-mark brand-mark-logo intro-logo-mark" aria-hidden="true">
+          <img src="assets/msaa-logo.jpg?v=2" alt="MSAA Constructions" class="logo-core-img" />
+          <img src="assets/msaa-logo.jpg?v=2" alt="" class="logo-ghost-img" />
+          <svg class="logo-trace-svg" viewBox="0 0 100 100" fill="none">
+            <defs>
+              <linearGradient id="msaaArcGradIntro" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#14b8a6" stop-opacity="0" />
+                <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#5eead4" stop-opacity="1" />
+              </linearGradient>
+            </defs>
+            <circle class="arc-outer" cx="50" cy="50" r="47" stroke="url(#msaaArcGradIntro)" stroke-width="2.8" stroke-linecap="round" />
+            <circle class="arc-mid" cx="50" cy="50" r="40" stroke="url(#msaaArcGradIntro)" stroke-width="2.2" stroke-linecap="round" />
+            <circle class="arc-inner" cx="50" cy="50" r="32" stroke="#2dd4bf" stroke-width="1.9" stroke-linecap="round" />
+            <path class="arc-roof" d="M26 52 L50 32 L74 52" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </div>
+      <div class="intro-brand-caption">
+        <span class="intro-name">MSAA <span class="text-gold">Constructions</span></span>
+        <span class="intro-tagline">Building a Better Tomorrow</span>
+      </div>
+    </div>
+    <button type="button" class="intro-skip-btn" id="introSkipBtn">Skip &rarr;</button>
+  </div>
+
   <!-- ========== Header / Navigation ========== -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-container">
@@ -998,6 +1029,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
