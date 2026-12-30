@@ -117,7 +117,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- ========== Header / Navigation ========== -->
@@ -125,7 +125,21 @@
     <div class="container nav-container">
       <a href="#home" class="brand" aria-label="MSAA Constructions Home">
         <span class="brand-mark brand-mark-logo" aria-hidden="true">
-          <img src="assets/msaa-logo.jpg?v=2" alt="" />
+          <img src="assets/msaa-logo.jpg?v=2" alt="" class="logo-core-img" />
+          <img src="assets/msaa-logo.jpg?v=2" alt="" class="logo-ghost-img" />
+          <svg class="logo-trace-svg" viewBox="0 0 100 100" fill="none">
+            <defs>
+              <linearGradient id="msaaArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#14b8a6" stop-opacity="0" />
+                <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#5eead4" stop-opacity="1" />
+              </linearGradient>
+            </defs>
+            <circle class="arc-outer" cx="50" cy="50" r="47" stroke="url(#msaaArcGrad)" stroke-width="3.2" stroke-linecap="round" />
+            <circle class="arc-mid" cx="50" cy="50" r="40" stroke="url(#msaaArcGrad)" stroke-width="2.6" stroke-linecap="round" />
+            <circle class="arc-inner" cx="50" cy="50" r="32" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" />
+            <path class="arc-roof" d="M26 52 L50 32 L74 52" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </span>
         <span class="brand-text">
           <span class="brand-name">MSAA <span class="accent">Constructions</span></span>
@@ -838,7 +852,21 @@
         <div class="footer-brand-col">
           <a href="#home" class="brand footer-brand">
             <span class="brand-mark brand-mark-logo footer-logo" aria-hidden="true">
-              <img src="assets/msaa-logo.jpg?v=2" alt="" />
+              <img src="assets/msaa-logo.jpg?v=2" alt="" class="logo-core-img" />
+              <img src="assets/msaa-logo.jpg?v=2" alt="" class="logo-ghost-img" />
+              <svg class="logo-trace-svg" viewBox="0 0 100 100" fill="none">
+                <defs>
+                  <linearGradient id="msaaArcGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#14b8a6" stop-opacity="0" />
+                    <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#5eead4" stop-opacity="1" />
+                  </linearGradient>
+                </defs>
+                <circle class="arc-outer" cx="50" cy="50" r="47" stroke="url(#msaaArcGradFooter)" stroke-width="3.2" stroke-linecap="round" />
+                <circle class="arc-mid" cx="50" cy="50" r="40" stroke="url(#msaaArcGradFooter)" stroke-width="2.6" stroke-linecap="round" />
+                <circle class="arc-inner" cx="50" cy="50" r="32" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" />
+                <path class="arc-roof" d="M26 52 L50 32 L74 52" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </span>
             <span class="brand-text">
               <span class="brand-name text-white">MSAA <span class="accent">Constructions</span></span>
@@ -970,6 +998,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

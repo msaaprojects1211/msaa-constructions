@@ -224,12 +224,36 @@ const BRANCH_LOCATIONS = [
 document.addEventListener("DOMContentLoaded", () => {
   initDynamicYear();
   initHeaderAndMobileNav();
+  initLogoTouchAnimation();
   initPortfolio();
   initBranches();
   initServiceQuickSelect();
   initQuoteForm();
   initScrollReveal();
 });
+
+/* Reference-inspired logo trace animation triggered ONLY on hover/touch/click */
+function initLogoTouchAnimation() {
+  const brands = document.querySelectorAll(".brand");
+  const DURATION_MS = 2250;
+
+  brands.forEach((brand) => {
+    let timerId = null;
+
+    const triggerAnimation = () => {
+      if (brand.classList.contains("is-animating")) return;
+      brand.classList.add("is-animating");
+      clearTimeout(timerId);
+      timerId = setTimeout(() => {
+        brand.classList.remove("is-animating");
+      }, DURATION_MS);
+    };
+
+    brand.addEventListener("mouseenter", triggerAnimation);
+    brand.addEventListener("pointerdown", triggerAnimation);
+    brand.addEventListener("focus", triggerAnimation);
+  });
+}
 
 function initDynamicYear() {
   const yearEl = document.getElementById("currentYear");

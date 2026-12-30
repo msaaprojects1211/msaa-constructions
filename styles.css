@@ -289,58 +289,26 @@ h4 {
   flex-shrink: 0;
 }
 
+/* Clean static idle state — animates only on hover / touch */
 .brand-mark-logo {
   position: relative;
   border-radius: 50%;
   background: var(--white);
-  padding: 3px;
+  padding: 2px;
+  border: 2px solid rgba(20, 184, 166, 0.72);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
   overflow: visible;
   z-index: 0;
-  animation: logoAuraPulse 6.5s ease-in-out infinite;
-  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
-/* Smooth slow-gliding teal ring around the logo */
-.brand-mark-logo::before {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(20, 184, 166, 0.14) 0deg,
-    rgba(45, 212, 191, 0.85) 80deg,
-    rgba(13, 148, 136, 0.5) 160deg,
-    rgba(20, 184, 166, 0.12) 240deg,
-    rgba(94, 234, 212, 0.72) 320deg,
-    rgba(20, 184, 166, 0.14) 360deg
-  );
-  opacity: 0.82;
-  z-index: -1;
-  animation: logoOrbit 14s linear infinite;
-  transition: opacity 0.4s var(--ease);
+.brand-mark-logo.footer-logo {
+  width: 60px;
+  height: 60px;
 }
 
-/* Subtle, unhurried glossy shimmer sweep across emblem */
-.brand-mark-logo::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 2;
-  background: linear-gradient(
-    115deg,
-    transparent 24%,
-    rgba(255, 255, 255, 0.34) 48%,
-    rgba(45, 212, 191, 0.18) 55%,
-    transparent 74%
-  );
-  background-size: 240% 240%;
-  animation: logoShimmer 9s ease-in-out infinite;
-}
-
-.brand-mark-logo img {
+.logo-core-img,
+.logo-ghost-img {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -350,70 +318,259 @@ h4 {
   background: var(--white);
 }
 
-.brand-mark-logo.footer-logo {
-  width: 60px;
-  height: 60px;
+.logo-ghost-img {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(45, 212, 191, 0.75)) hue-rotate(8deg) saturate(1.4);
 }
 
-.brand-mark-logo.footer-logo::before {
-  inset: -5px;
-  animation-duration: 18s;
+.logo-trace-svg {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.75));
 }
 
-.brand:hover .brand-mark-logo {
-  transform: scale(1.05);
+.logo-trace-svg .arc-outer {
+  stroke-dasharray: 96 296;
+  stroke-dashoffset: 296;
+  transform-origin: 50px 50px;
 }
 
-.brand:hover .brand-mark-logo::before {
-  opacity: 1;
-  animation-duration: 6s;
+.logo-trace-svg .arc-mid {
+  stroke-dasharray: 82 252;
+  stroke-dashoffset: 252;
+  transform-origin: 50px 50px;
+}
+
+.logo-trace-svg .arc-inner {
+  stroke-dasharray: 64 202;
+  stroke-dashoffset: 202;
+  transform-origin: 50px 50px;
+}
+
+.logo-trace-svg .arc-roof {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  opacity: 0;
 }
 
 .brand-name .accent {
-  background: linear-gradient(90deg, #14b8a6 0%, #5eead4 48%, #14b8a6 96%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: brandTextShimmer 10s ease-in-out infinite;
+  color: var(--gold-400);
 }
 
-@keyframes logoOrbit {
-  from {
-    transform: rotate(0deg);
+/* Touch / Hover Reference Choreography (.is-animating) */
+.brand.is-animating .brand-mark-logo {
+  border-color: rgba(45, 212, 191, 0.3);
+  background: #041d1c;
+  box-shadow: 0 0 22px rgba(20, 184, 166, 0.45);
+}
+
+.brand.is-animating .logo-core-img {
+  animation: refLogoCore 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.brand.is-animating .logo-ghost-img {
+  animation: refLogoGhost 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.brand.is-animating .logo-trace-svg {
+  animation: refSvgVisibility 2.2s ease forwards;
+}
+
+.brand.is-animating .arc-outer {
+  animation: refArcOuter 2.2s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+.brand.is-animating .arc-mid {
+  animation: refArcMid 2.2s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+.brand.is-animating .arc-inner {
+  animation: refArcInner 2.2s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+.brand.is-animating .arc-roof {
+  animation: refArcRoof 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Beat 1: slight depth push -> Beat 2: collapse/fade to dark -> Beat 3: crisp materialize back */
+@keyframes refLogoCore {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
   }
-  to {
+  18% {
+    opacity: 0.95;
+    transform: scale(0.96) translateX(0);
+  }
+  32% {
+    opacity: 0.32;
+    transform: scale(0.88) translateX(5px);
+  }
+  44%,
+  64% {
+    opacity: 0;
+    transform: scale(0.8) translateX(8px);
+  }
+  84% {
+    opacity: 0.92;
+    transform: scale(1.03) translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+/* Translucent trailing teal echo layer seen during collapse */
+@keyframes refLogoGhost {
+  0%,
+  14% {
+    opacity: 0;
+    transform: scale(1) translateX(0);
+  }
+  28% {
+    opacity: 0.48;
+    transform: scale(0.96) translateX(9px);
+  }
+  42% {
+    opacity: 0.16;
+    transform: scale(0.9) translateX(14px);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: scale(0.86) translateX(0);
+  }
+}
+
+@keyframes refSvgVisibility {
+  0% {
+    opacity: 0;
+  }
+  6%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Sweeping outer tapered arc (frames 00:00.0 -> 00:03.5) */
+@keyframes refArcOuter {
+  0% {
+    stroke-dashoffset: 296;
+    transform: rotate(-35deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  38% {
+    stroke-dashoffset: -120;
+    transform: rotate(220deg);
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0;
+    stroke-dashoffset: -296;
+  }
+  54% {
+    stroke-dashoffset: 296;
+    transform: rotate(-90deg);
+    opacity: 0;
+  }
+  62% {
+    opacity: 1;
+  }
+  86% {
+    stroke-dashoffset: 0;
+    transform: rotate(190deg);
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: -96;
+    transform: rotate(250deg);
+    opacity: 0;
+  }
+}
+
+/* Middle concentric arc re-draw (frames 00:02.0 -> 00:03.0) */
+@keyframes refArcMid {
+  0%,
+  44% {
+    stroke-dashoffset: 252;
+    transform: rotate(40deg);
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+  80% {
+    stroke-dashoffset: 0;
+    transform: rotate(290deg);
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -82;
     transform: rotate(360deg);
+    opacity: 0;
   }
 }
 
-@keyframes logoAuraPulse {
+/* Inner concentric trail */
+@keyframes refArcInner {
   0%,
-  100% {
-    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25), 0 4px 14px rgba(20, 184, 166, 0.22);
+  48% {
+    stroke-dashoffset: 202;
+    transform: rotate(-60deg);
+    opacity: 0;
   }
-  50% {
-    box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.22), 0 6px 20px rgba(45, 212, 191, 0.42);
+  58% {
+    opacity: 0.9;
+  }
+  82% {
+    stroke-dashoffset: -10;
+    transform: rotate(210deg);
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: -64;
+    transform: rotate(260deg);
+    opacity: 0;
   }
 }
 
-@keyframes logoShimmer {
+/* MSAA roof chevron line-draw matching the reference stroke reveal */
+@keyframes refArcRoof {
   0%,
-  65% {
-    background-position: 180% 0;
+  52% {
+    stroke-dashoffset: 64;
+    opacity: 0;
   }
+  60% {
+    opacity: 1;
+  }
+  82% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  94%,
   100% {
-    background-position: -80% 0;
-  }
-}
-
-@keyframes brandTextShimmer {
-  0%,
-  100% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
+    stroke-dashoffset: 0;
+    opacity: 0;
   }
 }
 
