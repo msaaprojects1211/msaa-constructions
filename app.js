@@ -7,10 +7,14 @@
 const SITE_CONFIG = {
   companyName: "MSAA Constructions",
   whatsappUsername: "@er.amitkumar12",
-  whatsappUrl: "https://wa.me",
+  // Optional later: paste a WhatsApp Business short link (e.g., https://wa.me/message/XXXX)
+  // to open WhatsApp directly without exposing your phone number.
+  whatsappDirectUrl: "",
   linkedInUrl: "https://linkedin.com",
   portfolio3DUrl: "https://msaaprojects1211.github.io/amit-portfolio/"
 };
+
+let latestInquiryText = "";
 
 /* Portfolio Gallery Items — Add new objects to expand the gallery */
 const PORTFOLIO_ITEMS = [
@@ -230,6 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initBranches();
   initServiceQuickSelect();
   initQuoteForm();
+  initWhatsAppModal();
   initScrollReveal();
 });
 
@@ -631,10 +636,9 @@ function initQuoteForm() {
 
     if (!valid) return;
 
-    summaryEl.textContent = `We received your inquiry for "${service}" (Plot Size: ${plotSize}) from ${name} (${phone}). Tap below to send this directly on WhatsApp for an instant response.`;
+    summaryEl.textContent = `We received your inquiry for "${service}" (Plot Size: ${plotSize}) from ${name} (${phone}). Tap below to copy our WhatsApp username (${SITE_CONFIG.whatsappUsername}) and your estimate message.`;
 
-    const waMessage = `Hello ${SITE_CONFIG.companyName}!%0A%0AI would like to request a Free Estimate:%0A• Name: ${encodeURIComponent(name)}%0A• Phone: ${encodeURIComponent(phone)}%0A• Plot Size: ${encodeURIComponent(plotSize)}%0A• Service Needed: ${encodeURIComponent(service)}`;
-    waSendBtn.href = `${SITE_CONFIG.whatsappUrl}?text=${waMessage}`;
+    latestInquiryText = `Hello ${SITE_CONFIG.companyName}!\n\nI would like to request a Free Estimate:\n• Name: ${name}\n• Phone: ${phone}\n• Plot Size: ${plotSize}\n• Service Needed: ${service}`;
 
     form.hidden = true;
     successBox.hidden = false;
@@ -659,6 +663,119 @@ function initQuoteForm() {
     form.reset();
     form.hidden = false;
     successBox.hidden = true;
+  });
+}
+
+/* ==========================================================================
+   WhatsApp Username Connect Modal (Mobile & Desktop Safe — Zero Broken Links)
+   ========================================================================== */
+function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+  } catch (e) {
+    /* ignore */
+  }
+  document.body.removeChild(ta);
+}
+
+function initWhatsAppModal() {
+  const modal = document.getElementById("waConnectModal");
+  const backdrop = document.getElementById("waModalBackdrop");
+  const closeBtn = document.getElementById("waModalClose");
+  const usernameEl = document.getElementById("waUsernameDisplay");
+  const copyUserBtn = document.getElementById("copyWaUsernameBtn");
+  const copyCloseBtn = document.getElementById("copyAndCloseWaBtn");
+  const inquiryWrap = document.getElementById("waInquiryWrap");
+  const inquiryPreview = document.getElementById("waInquiryPreview");
+  const copyInquiryBtn = document.getElementById("copyWaInquiryBtn");
+
+  if (!modal) return;
+
+  usernameEl.textContent = SITE_CONFIG.whatsappUsername;
+
+  const openModal = (showInquiry) => {
+    if (SITE_CONFIG.whatsappDirectUrl) {
+      window.open(SITE_CONFIG.whatsappDirectUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    if (showInquiry && latestInquiryText) {
+      inquiryPreview.textContent = latestInquiryText;
+      inquiryWrap.hidden = false;
+    } else {
+      inquiryWrap.hidden = true;
+    }
+
+    copyUserBtn.textContent = "Copy";
+    if (copyInquiryBtn) copyInquiryBtn.textContent = "Copy Estimate Message";
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  };
+
+  const closeModal = () => {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+
+  document.querySelectorAll("[data-open-wa-modal]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      openModal(trigger.dataset.useInquiry === "true");
+    });
+  });
+
+  copyUserBtn.addEventListener("click", () => {
+    copyTextSafe(SITE_CONFIG.whatsappUsername).then(() => {
+      copyUserBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyUserBtn.textContent = "Copy";
+      }, 1800);
+    });
+  });
+
+  if (copyInquiryBtn) {
+    copyInquiryBtn.addEventListener("click", () => {
+      copyTextSafe(latestInquiryText).then(() => {
+        copyInquiryBtn.textContent = "Message Copied!";
+        setTimeout(() => {
+          copyInquiryBtn.textContent = "Copy Estimate Message";
+        }, 1800);
+      });
+    });
+  }
+
+  copyCloseBtn.addEventListener("click", () => {
+    copyTextSafe(SITE_CONFIG.whatsappUsername).then(() => {
+      copyCloseBtn.textContent = "Copied @er.amitkumar12!";
+      setTimeout(() => {
+        copyCloseBtn.textContent = "Copy Username & Close";
+        closeModal();
+      }, 900);
+    });
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", closeModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("open")) {
+      closeModal();
+    }
   });
 }
 
